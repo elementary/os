@@ -12,4 +12,4 @@ gzip -kf "$ISO/dists/stable/main/binary-$ARCH/Packages"
 
 source "$BUILDROOT/usr/lib/os-release"
 sed -i "s|%PLACEHOLDER_VERSION%|$PRETTY_NAME|g" "$ISO/boot/grub/grub.cfg" "$ISO/.disk/info"
-sed -i "s|%PLACEHOLDER_ARCH%|${ARCH})|g" "$ISO/.disk/info"
+sed -i "s|%PLACEHOLDER_ARCH%|${ARCHITECTURE})|g" "$ISO/.disk/info"
