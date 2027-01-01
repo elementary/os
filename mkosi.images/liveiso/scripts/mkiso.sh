@@ -11,5 +11,5 @@ mkosi-chroot update-initramfs -u -k "$KERNEL"
 cp "$BUILDROOT/boot/vmlinuz-$KERNEL" "$ISO/casper/vmlinuz"
 cp "$BUILDROOT/boot/initrd.img-$KERNEL" "$ISO/casper/initrd"
 
-mksquashfs "$BUILDROOT" "$ISO/casper/filesystem.squashfs" "${SQUASH[@]}" -noappend -e iso_root
+mksquashfs "$BUILDROOT" "$ISO/casper/filesystem.squashfs" "${SQUASH[@]}" -noappend -e iso_root work
 
