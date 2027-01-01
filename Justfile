@@ -3,11 +3,11 @@ default:
     set -xeuo pipefail
     just --choose
 
-_do-release stream:
+_do-release stream="unknown" squashfs_lv="15":
     #!/usr/bin/env bash
-    sudo rm -rf mkosi.output/ && \
-    just mkosi -B --debug --profile={{stream}} --force --workspace-directory=/workspace && \
-    sudo PROFILE={{stream}} SQUASHFS_LEVEL="${SQUASHFS_LEVEL:-}" ./assemble-iso.sh
+    set -euo pipefail
+    sudo rm -rf mkosi.output/
+    just mkosi -B --debug --profile={{stream}} --environment=STREAM={{stream}} --environment=SQUASHFS_LEVEL={{squashfs_lv}} --force --workspace-directory=/workspace
     sudo just compress-repo
     sudo chown -R "$(id -u):$(id -g)" mkosi.output
     sudo chmod -R u+rwX mkosi.output
@@ -18,8 +18,8 @@ do-daily: (_do-release "daily")
 # Built monthly from the main branch
 do-stable: (_do-release "stable")
 
-# Built from PRs
-do-proposed: (_do-release "proposed")
+# Built from PRs, compression lv to 3 for faster CI/CD iterations
+do-proposed: (_do-release "proposed" "3")
 
 _get_arch:
     @systemd-analyze architectures | awk '/native/ {print $1}'
